@@ -25,6 +25,7 @@ mstack/
             │       └── nextjs-gotchas.md         # Next.js App Router-specific patterns
             ├── preview-qa/SKILL.md               # mechanical parity gate before han-review
             ├── han-review/SKILL.md               # launch-quality QA pass for previews
+            ├── redesign-brief/SKILL.md           # research a company, write a redesign brief, build against it
             ├── create-landing-page/SKILL.md      # build custom index.mdx
             └── style-docs/
                 ├── SKILL.md                      # polish docs IA, components, and theming
@@ -60,6 +61,7 @@ For a migration from an existing docs site, run the skills in this order — eac
 2. `/fix-broken-links` — cleans up refs broken by slug normalization; re-run after any later step that moves pages
 3. `/style-docs` — polishes IA, chrome, components, collapsibility, and theming against the parity manifest; if it restructures navigation, loop back to `/fix-broken-links`
 4. `/create-landing-page` — completes mandatory customer-website discovery, extracts validated brand assets and visual evidence, then builds a docs-first `index.mdx` native to that customer
+   `/redesign-brief` runs alongside steps 3 and 4 when the preview should look like the company's own developer platform: it writes `redesign-brief.md`, which decides what the home page, index pages, article pages and API reference contain
 5. `/fix-broken-links` — runs again after landing-page cards, header links, and footer links are added
 6. `/preview-qa` — mechanical parity gate (chrome, icons, collapsibility, backgrounds, structural parity, visual verification); re-run from gate 1 after any fix
 7. `/han-review` — final human-quality QA gate; only invoke after `/preview-qa` reports all gates PASS
