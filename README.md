@@ -10,6 +10,7 @@ A collection of Claude Code skills for Mintlify documentation workflows.
 | [`/fix-broken-links`](./plugins/mstack/skills/fix-broken-links/SKILL.md) | Fix all broken links in a Mintlify project until `mint broken-links` reports success |
 | [`/style-docs`](./plugins/mstack/skills/style-docs/SKILL.md) | Style and polish docs sites with strong source-parity IA, Mintlify-native components, and accessible theming |
 | [`/create-landing-page`](./plugins/mstack/skills/create-landing-page/SKILL.md) | Build website-first Mintlify docs landing pages that carry the customer's real visual system, assets, and source-matched structure into a docs-first experience |
+| [`/redesign-brief`](./plugins/mstack/skills/redesign-brief/SKILL.md) | Research a company's docs, brand and API, write a redesign brief specific to that company, and build the preview against it so it looks like the company's own developer platform instead of a port |
 | [`/preview-qa`](./plugins/mstack/skills/preview-qa/SKILL.md) | Mechanical parity gate that runs every deterministic check on a preview (chrome, icons, collapsibility, backgrounds, structural parity, visual verification) before handing off to `/han-review` |
 | [`/han-review`](./plugins/mstack/skills/han-review/SKILL.md) | CEO-level QA and design review to make Mintlify previews feel production-ready |
 | [`/agent-ready-docs`](./plugins/mstack/skills/agent-ready-docs/SKILL.md) | Optional post-parity pass to raise the [afdocs](https://afdocs.dev) and Mintlify Agent Rank score without regressing source parity |
@@ -60,6 +61,7 @@ When migrating an existing docs site to Mintlify, apply the skills in this order
 2. **`/fix-broken-links`** — clean up cross-page refs that broke during slug normalization. Re-run after any later step that moves or renames pages.
 3. **`/style-docs`** — polish IA, components, chrome, tabs/groups, collapsibility, and theming against the parity manifest. May restructure navigation, in which case re-run `/fix-broken-links`.
 4. **`/create-landing-page`** — build a custom replica-first `index.mdx` after navigation, brand tokens, and page paths are stable.
+   **`/redesign-brief`** runs alongside steps 3 and 4 when the preview should look like the company's own developer platform. It writes `redesign-brief.md`, which decides what the home page, section index pages, article pages and API reference contain. `/style-docs` and `/create-landing-page` still decide how to build them.
 5. **`/fix-broken-links`** — run again after landing-page cards, header links, and footer links are added.
 6. **`/preview-qa`** — mechanical parity gate. Walks every deterministic check (chrome, icons, sidebar collapsibility, multi-tone backgrounds, structural parity, visual verification) and produces a PASS/FAIL report. Re-run from gate 1 after any fix.
 7. **`/han-review`** — final CEO-level human-quality gate. Only invoke after `/preview-qa` reports all gates PASS. Often kicks work back to `/style-docs` or `/create-landing-page`; loop until it passes.
@@ -100,6 +102,10 @@ Mechanical parity gate that runs before `/han-review`. Walks seven deterministic
 ### `/han-review`
 
 Applies a high bar QA workflow for previews that must feel launch-ready: pixel-perfect UI, Mintlify-first implementation, and full responsive + dark-mode validation.
+
+### `/redesign-brief`
+
+Researches the source platform, public source repo, API spec, changelog, brand and the facts the company's own docs state, then writes a brief with exact sources and values: a signature motif, a home page built from real content (first API call, breaking changes radar, SDK tiles), index pages for every tab, article page conversions and an API overview. Builds against the brief with native Mintlify components and settings wherever one fits, adds the custom reader features (search filter chips, reader tools, a code-block toolbar), and reports each item as done, partly done or skipped. Also covers writing redesign, custom features and polish prompts for the Preview Bot by hand.
 
 ### `/create-landing-page`
 

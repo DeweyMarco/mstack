@@ -22,6 +22,7 @@ After installation, Cursor can discover each workflow independently:
 - `preview-qa`
 - `han-review`
 - `create-landing-page`
+- `redesign-brief`
 - `style-docs`
 - `agent-ready-docs`
 
@@ -34,5 +35,6 @@ If this repository was cloned directly into `~/.cursor/skills/mstack`, use the n
 - For mechanical parity QA before han-review, read `plugins/mstack/skills/preview-qa/SKILL.md`.
 - For final launch-quality review, read `plugins/mstack/skills/han-review/SKILL.md`.
 - For landing pages, read `plugins/mstack/skills/create-landing-page/SKILL.md`.
+- For a company-specific redesign brief and the build against it, read `plugins/mstack/skills/redesign-brief/SKILL.md`.
 - For docs styling, read `plugins/mstack/skills/style-docs/SKILL.md`.
 - For post-parity agent-readiness scoring, read `plugins/mstack/skills/agent-ready-docs/SKILL.md`.
